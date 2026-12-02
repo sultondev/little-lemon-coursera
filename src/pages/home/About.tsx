@@ -1,4 +1,5 @@
 import Photo from '../../components/Photo'
+import { photos } from '../../data/photos'
 import './About.css'
 
 function About() {
@@ -21,8 +22,21 @@ function About() {
           </p>
         </div>
         <div className="about__media">
-          <Photo label="Mario & Adrian in the kitchen" ratio="4 / 5" className="about__photo about__photo--back" />
-          <Photo label="dining room, evening" ratio="4 / 5" tone="peach" className="about__photo about__photo--front" />
+          <Photo
+            label="Mario & Adrian in the kitchen"
+            image={photos.kitchen}
+            ratio="4 / 5"
+            sizes="(min-width: 1024px) 340px, 50vw"
+            className="about__photo about__photo--back"
+          />
+          <Photo
+            label="dining room, evening"
+            image={photos.diningEvening}
+            ratio="4 / 5"
+            tone="peach"
+            sizes="(min-width: 1024px) 340px, 50vw"
+            className="about__photo about__photo--front"
+          />
         </div>
       </div>
     </section>

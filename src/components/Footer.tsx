@@ -57,7 +57,11 @@ function Footer() {
         <div className="footer__bottom small">
           <p>© {new Date().getFullYear()} Little Lemon</p>
           <p>
-            <a href="#">Privacy</a> · <a href="#">Accessibility</a>
+            Photos from{' '}
+            <a href="https://unsplash.com" target="_blank" rel="noreferrer">
+              Unsplash
+            </a>{' '}
+            · <a href="#">Privacy</a> · <a href="#">Accessibility</a>
           </p>
         </div>
       </div>

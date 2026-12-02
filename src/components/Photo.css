@@ -21,6 +21,12 @@
   );
 }
 
+.photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .photo__label {
   position: absolute;
   left: var(--space-3);

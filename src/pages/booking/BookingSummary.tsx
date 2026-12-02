@@ -1,4 +1,5 @@
 import Photo from '../../components/Photo'
+import { photos } from '../../data/photos'
 import { contact } from '../../data/site'
 import { formatDateShort, formatGuests, formatTime, occasionLabel, seatingLabel, type BookingValues } from './booking'
 
@@ -27,7 +28,13 @@ function BookingSummary({ values }: { values: BookingValues }) {
         </dl>
       </div>
       <div className="booking-summary__card booking-summary__card--info">
-        <Photo label="patio seating" ratio="16 / 9" className="booking-summary__photo" />
+        <Photo
+          label="patio seating"
+          image={photos.patio}
+          ratio="16 / 9"
+          sizes="340px"
+          className="booking-summary__photo"
+        />
         <div className="booking-summary__info">
           <p className="booking-summary__address">{contact.street}, Chicago</p>
           <p className="small">
