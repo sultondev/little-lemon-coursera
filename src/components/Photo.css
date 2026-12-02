@@ -1,0 +1,31 @@
+.photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--ll-gray);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(0 0 0 / 4%) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+.photo--peach {
+  background-color: var(--ll-peach);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(238 153 114 / 35%) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+.photo__label {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ll-muted);
+}

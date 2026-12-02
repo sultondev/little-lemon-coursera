@@ -1,0 +1,11 @@
+.placeholder {
+  min-height: 60vh;
+  background: var(--ll-gray);
+}
+
+.placeholder__inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 760px;
+}

@@ -1,0 +1,189 @@
+.confirmed {
+  padding-block: var(--space-4) var(--space-6);
+  background: var(--ll-gray);
+}
+
+.confirmed__panel {
+  max-width: 760px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--ll-white);
+}
+
+.confirmed__head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  text-align: center;
+}
+
+.confirmed__badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 4px solid var(--ll-gray);
+  border-radius: 50%;
+  background: var(--ll-green);
+  color: var(--ll-yellow);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.confirmed__title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 40px;
+  font-weight: 500;
+  color: var(--ll-ink);
+}
+
+.confirmed__title:focus {
+  outline: none;
+}
+
+.confirmed__lead {
+  max-width: 44ch;
+  color: var(--ll-muted);
+}
+
+.confirmed__lead strong {
+  color: var(--ll-ink);
+}
+
+.confirmed__ref {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--ll-peach);
+  font-size: 13px;
+}
+
+.confirmed__ref code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.confirmed__facts {
+  display: grid;
+  margin: 0;
+  border-block: 1px solid var(--ll-divider);
+}
+
+.confirmed__facts > div {
+  padding: var(--space-3) var(--space-4);
+}
+
+.confirmed__facts > div + div {
+  border-top: 1px solid var(--ll-divider);
+}
+
+.confirmed__facts dt,
+.confirmed__details dt {
+  font-size: 13px;
+  color: var(--ll-muted);
+}
+
+.confirmed__facts dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.confirmed__facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 500;
+}
+
+.confirmed__details {
+  display: grid;
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.confirmed__details dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.confirmed__actions {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 var(--space-4) var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--ll-gray);
+}
+
+.confirmed__actions .small {
+  color: var(--ll-muted);
+}
+
+.confirmed__buttons {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .confirmed__facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .confirmed__facts > div + div {
+    border-top: 0;
+    border-left: 1px solid var(--ll-divider);
+  }
+
+  .confirmed__details {
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .confirmed__wide {
+    grid-column: 1 / -1;
+  }
+
+  .confirmed__actions {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin-inline: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+
+  .confirmed__buttons {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .confirmed {
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .confirmed__head {
+    padding-top: var(--space-6);
+  }
+
+  .confirmed__badge {
+    width: 80px;
+    height: 80px;
+    font-size: 34px;
+  }
+
+  .confirmed__title {
+    font-size: 56px;
+    line-height: 56px;
+  }
+}
