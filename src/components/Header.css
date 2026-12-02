@@ -1,0 +1,138 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ll-white);
+  border-bottom: 1px solid var(--ll-divider);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ll-green);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Mobile sheet: full height below the header */
+.menu-sheet {
+  position: fixed;
+  inset: 64px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-4) var(--gutter) var(--space-5);
+  background: var(--ll-white);
+  overflow-y: auto;
+}
+
+.menu-sheet[hidden] {
+  display: none;
+}
+
+.menu-sheet__link {
+  display: block;
+  padding-block: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  color: var(--ll-green);
+  text-decoration: none;
+}
+
+.menu-sheet__link.is-active {
+  text-decoration: underline;
+  text-decoration-color: var(--ll-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.menu-sheet__footer {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.menu-sheet__cta {
+  width: 100%;
+}
+
+.menu-sheet__info {
+  text-align: center;
+  color: var(--ll-muted);
+}
+
+@media (min-width: 1024px) {
+  .header__inner {
+    height: 88px;
+  }
+
+  .header__toggle,
+  .menu-sheet {
+    display: none;
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .header__links {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .header__link {
+    position: relative;
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ll-ink);
+    text-decoration: none;
+  }
+
+  .header__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--ll-yellow);
+    transform: scaleX(0);
+    transition: transform 0.15s ease;
+  }
+
+  .header__link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header__link.is-active {
+    font-weight: 700;
+  }
+
+  .header__link.is-active::after {
+    transform: scaleX(1);
+  }
+}

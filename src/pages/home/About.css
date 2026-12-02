@@ -1,0 +1,79 @@
+.about {
+  scroll-margin-top: 64px;
+  border-top: 1px solid var(--ll-divider);
+}
+
+.about__inner {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.about__copy {
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
+}
+
+.about__break {
+  display: none;
+}
+
+.about__more {
+  display: none;
+  color: var(--ll-muted);
+}
+
+.about__media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .about__more {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about {
+    scroll-margin-top: 88px;
+  }
+
+  .about__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .about__copy {
+    max-width: 480px;
+  }
+
+  .about__break {
+    display: inline;
+  }
+
+  /* Overlapping photo pair */
+  .about__media {
+    position: relative;
+    display: block;
+    min-height: 520px;
+  }
+
+  .about__photo {
+    position: absolute;
+    width: 60%;
+  }
+
+  .about__photo--back {
+    top: 0;
+    right: 0;
+  }
+
+  .about__photo--front {
+    left: 0;
+    bottom: 0;
+    border: 6px solid var(--ll-white);
+    box-shadow: var(--shadow-raised);
+  }
+}

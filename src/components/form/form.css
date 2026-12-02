@@ -1,0 +1,346 @@
+/* Form controls — spec §06. Height 52 · radius 8 · border 1.5 · padding 16. */
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.field__label {
+  padding: 0;
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ll-ink);
+}
+
+.field__req {
+  color: var(--ll-error);
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--ll-muted);
+}
+
+.field__meta {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ll-muted);
+}
+
+.field__control {
+  position: relative;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--ll-border);
+  border-radius: var(--radius-sm);
+  background: var(--ll-white);
+  color: var(--ll-ink);
+  font: inherit;
+  font-size: 16px; /* ≥16 avoids iOS zoom */
+}
+
+.textarea {
+  min-height: 104px;
+  padding-block: 14px;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #8a918d;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--ll-muted);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: none;
+  border-color: var(--ll-green);
+  box-shadow: 0 0 0 3px rgb(73 94 87 / 25%);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  background: var(--ll-gray);
+  color: var(--ll-muted);
+}
+
+.select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ll-ink) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--ll-ink) 50%);
+  background-position:
+    right 22px center,
+    right 16px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.field--invalid .input,
+.field--invalid .textarea {
+  border-color: var(--ll-error);
+  background: var(--ll-error-tint);
+}
+
+.field--valid .input {
+  padding-right: 44px;
+}
+
+.field__check {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--ll-green);
+}
+
+.field__error,
+.field__hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.field__error {
+  color: var(--ll-error);
+}
+
+.field__hint {
+  font-weight: 400;
+  color: var(--ll-muted);
+}
+
+/* ---------- Choice chips (native radios) ---------- */
+
+.choice-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Floated so it lays out like a normal block (flex row with the hint). */
+.choice-group__legend {
+  float: left;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.choice-group__options {
+  clear: both;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.choice-group .field__error {
+  margin-top: var(--space-2);
+}
+
+.choice {
+  position: relative;
+}
+
+.choice__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice__input:disabled {
+  cursor: not-allowed;
+}
+
+.choice__label {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 1.5px solid var(--ll-border);
+  border-radius: var(--radius-sm);
+  background: var(--ll-white);
+  color: var(--ll-ink);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.choice__input:hover:not(:disabled) + .choice__label {
+  border-color: var(--ll-green);
+}
+
+.choice__input:focus-visible + .choice__label {
+  outline: 3px solid var(--ll-green);
+  outline-offset: 2px;
+}
+
+.choice__input:disabled + .choice__label {
+  border-color: var(--ll-gray);
+  background: var(--ll-gray);
+  color: #8a918d;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Date chips: horizontal strip, 7 visible on desktop */
+.choice-group--date .choice-group__options {
+  display: flex;
+  overflow-x: auto;
+  padding: 4px 4px 8px;
+  margin: -4px -4px 0;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.choice-group--date .choice {
+  flex: 0 0 64px;
+  scroll-snap-align: start;
+}
+
+.choice-group--date .choice__label {
+  gap: 2px;
+  padding: 10px 4px;
+}
+
+.date-chip__dow {
+  font-size: 11px;
+  line-height: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.date-chip__day {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 26px;
+  font-weight: 500;
+}
+
+.date-chip__month {
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.choice-group--date .choice__input:checked + .choice__label {
+  border-color: var(--ll-green);
+  background: var(--ll-green);
+  color: var(--ll-white);
+}
+
+/* Time slots */
+.choice-group--time .choice-group__options {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.choice-group--time .choice__label {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.choice-group--time .choice__input:checked + .choice__label {
+  border-color: var(--ll-yellow);
+  background: var(--ll-yellow);
+  font-weight: 700;
+}
+
+@media (min-width: 560px) {
+  .choice-group--time .choice-group__options {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Segmented control */
+.choice-group--segmented .choice-group__options {
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--ll-gray);
+}
+
+.choice-group--segmented .choice__label {
+  min-height: 42px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ll-muted);
+}
+
+.choice-group--segmented .choice__input:checked + .choice__label {
+  border-color: var(--ll-ink);
+  background: var(--ll-white);
+  font-weight: 700;
+  color: var(--ll-ink);
+}
+
+/* ---------- Stepper ---------- */
+
+.stepper {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 4px;
+  border: 1.5px solid var(--ll-border);
+  border-radius: var(--radius-sm);
+  background: var(--ll-white);
+}
+
+.stepper__btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 20px;
+  color: var(--ll-ink);
+  cursor: pointer;
+}
+
+.stepper__btn:hover:not(:disabled) {
+  background: var(--ll-gray);
+}
+
+.stepper__btn:disabled {
+  color: var(--ll-border);
+  cursor: not-allowed;
+}
+
+.stepper__value {
+  text-align: center;
+  font-weight: 700;
+}
