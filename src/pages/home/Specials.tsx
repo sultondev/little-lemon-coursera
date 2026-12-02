@@ -7,7 +7,13 @@ function DishCard({ dish }: { dish: Dish }) {
   return (
     <li>
       <article className="dish-card">
-        <Photo label={dish.photoLabel} ratio="16 / 10" className="dish-card__photo" />
+        <Photo
+          label={dish.photoLabel}
+          image={dish.photo}
+          ratio="16 / 10"
+          sizes="(min-width: 1200px) 370px, (min-width: 768px) 33vw, 100vw"
+          className="dish-card__photo"
+        />
         <div className="dish-card__body">
           <div className="dish-card__head">
             <h3 className="h3">{dish.name}</h3>

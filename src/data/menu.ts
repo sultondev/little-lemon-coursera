@@ -1,9 +1,12 @@
+import { photos, type PhotoSource } from './photos'
+
 export type Dish = {
   id: string
   name: string
   price: number
   description: string
   photoLabel: string
+  photo: PhotoSource
 }
 
 export const specials: Dish[] = [
@@ -14,6 +17,7 @@ export const specials: Dish[] = [
     description:
       'Crisp lettuce, peppers, olives and our Chicago-style feta, finished with garlic-rosemary croutons.',
     photoLabel: 'greek salad',
+    photo: photos.greekSalad,
   },
   {
     id: 'bruschetta',
@@ -22,6 +26,7 @@ export const specials: Dish[] = [
     description:
       'Grilled bread rubbed with garlic, olive oil and sea salt, topped with ripe tomatoes and basil.',
     photoLabel: 'bruschetta',
+    photo: photos.bruschetta,
   },
   {
     id: 'lemon-dessert',
@@ -30,6 +35,7 @@ export const specials: Dish[] = [
     description:
       "Straight from grandma's recipe book — every ingredient sourced as authentically as can be.",
     photoLabel: 'lemon cake',
+    photo: photos.lemonDessert,
   },
 ]
 

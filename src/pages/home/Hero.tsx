@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import Photo from '../../components/Photo'
+import { photos } from '../../data/photos'
 import { contact } from '../../data/site'
 import './Hero.css'
 
@@ -36,7 +37,13 @@ function Hero() {
           </dl>
         </div>
         <div className="hero__media">
-          <Photo label="chef plating bruschetta, warm light" className="hero__photo" />
+          <Photo
+            label="chef plating bruschetta, warm light"
+            image={photos.heroChef}
+            sizes="(min-width: 1024px) 460px, 100vw"
+            priority
+            className="hero__photo"
+          />
         </div>
       </div>
     </section>
